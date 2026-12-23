@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  accent-color: #4F46E5;
+
+  /* Modern Alchemical Lab tokens — porcelain light / obsidian slate dark */
+  --bg-canvas: #F9FAFB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F4F6;
+  --bg-elevated: #FFFFFF;
+  --border-subtle: #E5E7EB;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --brand-indigo: #4F46E5;
+  --brand-indigo-hover: #4338CA;
+  --brand-mint: #14B8A6;
+  --brand-mint-strong: #0D9488;
+
+  /* Format family accent pills */
+  --fam-docs: #4F46E5;
+  --fam-data: #0D9488;
+  --fam-images: #D946EF;
+  --fam-audio: #F97316;
+  --fam-archives: #0284C7;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-pop: 0 12px 36px -12px rgba(15, 23, 42, 0.16);
+  --grid-dot: rgba(79, 70, 229, 0.07);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg-canvas: #0F1016;
+  --bg-surface: #171923;
+  --bg-subtle: #1F2230;
+  --bg-elevated: #1D2030;
+  --border-subtle: #2A2E42;
+  --border-strong: #3B415C;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
+  --grid-dot: rgba(20, 184, 166, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    --bg-canvas: #0F1016;
+    --bg-surface: #171923;
+    --bg-subtle: #1F2230;
+    --bg-elevated: #1D2030;
+    --border-subtle: #2A2E42;
+    --border-strong: #3B415C;
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+    --shadow-pop: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
+    --grid-dot: rgba(20, 184, 166, 0.08);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.09), transparent 36%),
+    radial-gradient(circle at 88% 6%, rgba(20, 184, 166, 0.09), transparent 34%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+.lab-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.lab-subtle {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.lab-input {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.lab-input:focus {
+  border-color: var(--brand-indigo);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+
+.lab-btn-primary {
+  background: var(--brand-indigo);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+}
+
+.lab-btn-primary:hover:not(:disabled) {
+  background: var(--brand-indigo-hover);
+}
+
+.lab-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.lab-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lab-btn-mint {
+  background: var(--brand-mint-strong);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: filter 140ms ease, transform 100ms ease;
+}
+
+.lab-btn-mint:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.lab-btn-mint:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lab-btn-ghost {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.lab-btn-ghost:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.lab-btn-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Native dialog rules per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-pop);
+  padding: 0;
+  max-width: min(860px, 92vw);
+  width: 100%;
+  max-height: 86vh;
+  margin: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 16, 22, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+/* Scrollbar subtlety */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--brand-indigo);
+  outline-offset: 2px;
+}
+
+/* Print-ready book stylesheet for Docs & Ebooks Studio */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-book {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #111827 !important;
+  }
+  .print-only-book h1,
+  .print-only-book h2,
+  .print-only-book h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .print-chapter {
+    page-break-before: always;
+    break-before: page;
+  }
+  .print-chapter:first-of-type {
+    page-break-before: auto;
+    break-before: auto;
+  }
+}
+
+.print-only-book {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
